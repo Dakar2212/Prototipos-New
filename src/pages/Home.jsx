@@ -42,6 +42,16 @@ const PROTOTYPES = [
         status: 'soon',
         path: null,
     },
+    {
+        id: 5,
+        name: 'Loto Rojo',
+        category: 'Restaurante',
+        description: 'Alta cocina asiática. Estética tradicional china con colores vibrantes.',
+        emoji: '🏮',
+        thumbBg: '#FEF2F2',
+        status: 'new',
+        path: '/loto-rojo',
+    },
 ]
 
 const FILTERS = ['Todos', 'Restaurante', 'Café', 'Panadería']

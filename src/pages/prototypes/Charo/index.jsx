@@ -42,7 +42,6 @@ export default function Charo() {
     return (
         <div className="min-h-screen" style={{ background: '#FAF7F2', fontFamily: "'Georgia', serif" }}>
 
-            {/* Global style overrides via style tag */}
             <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap');
 
@@ -199,19 +198,19 @@ export default function Charo() {
 
                 {/* ── NAV ── */}
                 <header style={{ background: '#FAF7F2', borderBottom: '1px solid #e8dfd0', position: 'sticky', top: 0, zIndex: 20 }}>
-                    <div style={{ maxWidth: 960, margin: '0 auto', padding: '0 24px', height: 68, display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 16 }}>
+                    <div style={{ maxWidth: 960, margin: '0 auto', padding: '0 24px', height: 68, display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }}>
 
-                        {/* Izquierda: botón catálogo */}
+                        {/* Izquierda */}
                         <button
                             onClick={() => navigate('/')}
-                            style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9a8e80', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, transition: 'color 0.2s', justifySelf: 'start' }}
+                            style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#9a8e80', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, justifySelf: 'start' }}
                             onMouseEnter={e => e.currentTarget.style.color = '#4a6741'}
                             onMouseLeave={e => e.currentTarget.style.color = '#9a8e80'}
                         >
                             ← Catálogo
                         </button>
 
-                        {/* Centro: logo siempre centrado */}
+                        {/* Centro */}
                         <div style={{ textAlign: 'center' }}>
                             <div className="charo-serif" style={{ fontSize: 24, fontWeight: 400, letterSpacing: '0.35em', textTransform: 'uppercase', color: '#3d3328', lineHeight: 1.1 }}>
                                 Charo
@@ -221,37 +220,39 @@ export default function Charo() {
                             </div>
                         </div>
 
-                        {/* Derecha: nav links o burger */}
+                        {/* Derecha — SIN display en style inline */}
                         <div style={{ justifySelf: 'end' }}>
-                            {/* Desktop links */}
-                            <nav style={{ display: 'flex', gap: 24 }} className="hidden md:flex">
+                            {/* Desktop: solo visible en md+ */}
+                            <nav className="hidden md:flex" style={{ gap: 24 }}>
                                 {[['#menu', 'Menú'], ['#nosotros', 'Nosotros'], ['#reservar', 'Reservar']].map(([href, label]) => (
                                     <a key={label} href={href} className="charo-nav-link">{label}</a>
                                 ))}
                             </nav>
 
-                            {/* Mobile burger */}
+                            {/* Mobile: solo visible bajo md */}
                             <button
-                                className="md:hidden"
+                                className="flex md:hidden"
                                 onClick={() => setMenuOpen(!menuOpen)}
-                                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, display: 'flex', flexDirection: 'column', gap: 5, width: 24 }}
+                                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, width: 24 }}
                             >
-                                <span style={{ display: 'block', height: 1, background: '#7a6e5f', transition: 'transform 0.2s', transform: menuOpen ? 'rotate(45deg) translateY(6px)' : 'none' }} />
-                                <span style={{ display: 'block', height: 1, background: '#7a6e5f', opacity: menuOpen ? 0 : 1, transition: 'opacity 0.2s' }} />
-                                <span style={{ display: 'block', height: 1, background: '#7a6e5f', transition: 'transform 0.2s', transform: menuOpen ? 'rotate(-45deg) translateY(-6px)' : 'none' }} />
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: 5, width: '100%' }}>
+                                    <span style={{ display: 'block', height: 1, background: '#7a6e5f', transition: 'transform 0.2s', transform: menuOpen ? 'rotate(45deg) translateY(6px)' : 'none' }} />
+                                    <span style={{ display: 'block', height: 1, background: '#7a6e5f', opacity: menuOpen ? 0 : 1, transition: 'opacity 0.2s' }} />
+                                    <span style={{ display: 'block', height: 1, background: '#7a6e5f', transition: 'transform 0.2s', transform: menuOpen ? 'rotate(-45deg) translateY(-6px)' : 'none' }} />
+                                </div>
                             </button>
                         </div>
                     </div>
 
                     {/* Mobile dropdown */}
                     {menuOpen && (
-                        <div style={{ background: '#FAF7F2', borderTop: '1px solid #e8dfd0', padding: '12px 24px 16px' }} className="md:hidden">
+                        <div className="md:hidden" style={{ background: '#FAF7F2', borderTop: '1px solid #e8dfd0', padding: '12px 24px 16px' }}>
                             {[['#menu', 'Menú'], ['#nosotros', 'Nosotros'], ['#reservar', 'Reservar']].map(([href, label]) => (
                                 <a
                                     key={label}
                                     href={href}
                                     onClick={() => setMenuOpen(false)}
-                                    style={{ display: 'block', fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#7a6e5f', textDecoration: 'none', padding: '10px 0', borderBottom: '1px solid #f0e8dc' }}
+                                    style={{ display: 'block', fontFamily: 'Jost, sans-serif', fontSize: 13, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#7a6e5f', textDecoration: 'none', padding: '10px 0', borderBottom: '1px solid #f0e8dc' }}
                                 >
                                     {label}
                                 </a>
@@ -263,19 +264,16 @@ export default function Charo() {
                 {/* ── HERO ── */}
                 <section style={{ background: '#FAF7F2', padding: '80px 24px 64px', borderBottom: '1px solid #e8dfd0' }}>
                     <div style={{ maxWidth: 960, margin: '0 auto' }}>
-
-                        {/* Top ornament */}
                         <div className="hero-animate" style={{ textAlign: 'center', marginBottom: 40 }}>
                             <span className="section-tag">Rambla de Carrasco · Montevideo</span>
                         </div>
-
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 48, alignItems: 'center' }}>
                             <div className="hero-animate-2">
                                 <h1 className="charo-serif" style={{ fontSize: 'clamp(3rem, 8vw, 5.5rem)', fontWeight: 300, lineHeight: 1.05, color: '#3d3328', marginBottom: 20 }}>
                                     Sabores<br />
                                     <em style={{ color: '#4a6741' }}>auténticos</em>
                                 </h1>
-                                <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 14, color: '#7a6e5f', lineHeight: 1.85, marginBottom: 32, maxWidth: 380 }}>
+                                <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 16, color: '#7a6e5f', lineHeight: 1.85, marginBottom: 32, maxWidth: 380 }}>
                                     Un espacio donde la cocina de autor se encuentra con el jardín, el café de especialidad y la calidez de un hogar. Fundado por las hermanas Leticia y Noelia Copiz.
                                 </p>
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -283,28 +281,23 @@ export default function Charo() {
                                     <a href="#menu" className="charo-btn-ghost">Ver carta</a>
                                 </div>
                             </div>
-
-                            {/* Right side info */}
                             <div className="hero-animate-3">
-                                {/* Horarios card */}
                                 <div style={{ background: '#FFF8EE', border: '1px solid #e8dfd0', padding: 28, marginBottom: 16 }}>
-                                    <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 10, letterSpacing: '0.35em', textTransform: 'uppercase', color: '#9a8e80', marginBottom: 16 }}>Horarios</div>
+                                    <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.35em', textTransform: 'uppercase', color: '#9a8e80', marginBottom: 16 }}>Horarios</div>
                                     {[
                                         ['Mar – Dom', 'Desde las 9:00 am'],
                                         ['Miér – Sáb', 'Cena hasta las 23:30 h'],
                                         ['Lunes', 'Cerrado'],
                                     ].map(([day, time]) => (
                                         <div key={day} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #f0e8dc', fontFamily: 'Jost, sans-serif' }}>
-                                            <span style={{ fontSize: 12, color: '#3d3328', fontWeight: 500 }}>{day}</span>
-                                            <span style={{ fontSize: 12, color: '#7a6e5f' }}>{time}</span>
+                                            <span style={{ fontSize: 15, color: '#3d3328', fontWeight: 500 }}>{day}</span>
+                                            <span style={{ fontSize: 15, color: '#7a6e5f' }}>{time}</span>
                                         </div>
                                     ))}
                                 </div>
-
-                                {/* Tags */}
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                                     {['Café specialty', 'Pesca fresca', 'Masa madre', 'Sin gluten', 'Coctelería', 'Vinos'].map(tag => (
-                                        <span key={tag} style={{ fontFamily: 'Jost, sans-serif', fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#4a6741', background: '#EEF3EC', border: '1px solid #c8d8c4', padding: '5px 12px' }}>
+                                        <span key={tag} style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#4a6741', background: '#EEF3EC', border: '1px solid #c8d8c4', padding: '5px 12px' }}>
                                             {tag}
                                         </span>
                                     ))}
@@ -317,23 +310,20 @@ export default function Charo() {
                 {/* ── ABOUT ── */}
                 <section id="nosotros" style={{ background: '#FFF8EE', borderBottom: '1px solid #e8dfd0', padding: '72px 24px' }}>
                     <div style={{ maxWidth: 960, margin: '0 auto' }}>
-
                         <div className="divider-ornament"><span>✦</span></div>
-
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 48, alignItems: 'start', marginTop: 16 }}>
                             <div>
                                 <span className="section-tag">Nuestra historia</span>
                                 <h2 className="charo-serif" style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', fontWeight: 300, color: '#3d3328', lineHeight: 1.15, marginBottom: 20 }}>
                                     Más que un restaurante,<br /><em>un refugio</em>
                                 </h2>
-                                <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 13, color: '#7a6e5f', lineHeight: 1.9, marginBottom: 16 }}>
+                                <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 15, color: '#7a6e5f', lineHeight: 1.9, marginBottom: 16 }}>
                                     Lo que comenzó como un café se convirtió en un restaurante con mucha personalidad. Charo nació de la pasión de Leticia Copiz — nutricionista, gastrónoma y pastelera — por la cocina de productos reales, de estación y de calidad.
                                 </p>
-                                <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 13, color: '#7a6e5f', lineHeight: 1.9 }}>
+                                <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 15, color: '#7a6e5f', lineHeight: 1.9 }}>
                                     El jardín se integra al salón a través de ventanales, el fogón exterior convoca, y cada detalle — desde los pisos restaurados hasta las arcadas — cuenta la historia de una casa real convertida en un espacio para los amantes del buen comer.
                                 </p>
                             </div>
-
                             <div>
                                 <span className="section-tag">Lo que ofrecemos</span>
                                 <div style={{ border: '1px solid #e8dfd0' }}>
@@ -347,15 +337,14 @@ export default function Charo() {
                                         <div key={item.name} style={{ display: 'flex', gap: 14, alignItems: 'flex-start', padding: '16px 20px', background: '#FFF8EE', borderBottom: i < arr.length - 1 ? '1px solid #f0e8dc' : 'none' }}>
                                             <span style={{ fontSize: 18, marginTop: 2 }}>{item.icon}</span>
                                             <div>
-                                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, fontWeight: 500, color: '#3d3328', marginBottom: 2 }}>{item.name}</div>
-                                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 11, color: '#9a8e80', lineHeight: 1.6 }}>{item.desc}</div>
+                                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 15, fontWeight: 500, color: '#3d3328', marginBottom: 2 }}>{item.name}</div>
+                                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 13, color: '#9a8e80', lineHeight: 1.6 }}>{item.desc}</div>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             </div>
                         </div>
-
                         <div className="divider-ornament" style={{ marginTop: 48 }}><span>✦</span></div>
                     </div>
                 </section>
@@ -370,8 +359,8 @@ export default function Charo() {
                             {REVIEWS.map((r, i) => (
                                 <div key={i} className="review-card">
                                     <div className="charo-serif" style={{ fontSize: 28, color: '#c8bfb0', marginBottom: 8, lineHeight: 1 }}>"</div>
-                                    <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 13, color: '#5a5048', lineHeight: 1.8, marginBottom: 16 }}>{r.text}</p>
-                                    <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#9a8e80' }}>— {r.author}</p>
+                                    <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 15, color: '#5a5048', lineHeight: 1.8, marginBottom: 16 }}>{r.text}</p>
+                                    <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#9a8e80' }}>— {r.author}</p>
                                 </div>
                             ))}
                         </div>
@@ -381,20 +370,17 @@ export default function Charo() {
                 {/* ── MENU ── */}
                 <section id="menu" style={{ background: '#FFF8EE', borderBottom: '1px solid #e8dfd0', padding: '72px 24px' }}>
                     <div style={{ maxWidth: 960, margin: '0 auto' }}>
-
-                        <div style={{ display: 'flex', flexDirection: 'window.innerWidth > 640 ? row : column', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 36, gap: 16, flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 36, gap: 16, flexWrap: 'wrap' }}>
                             <div>
                                 <span className="section-tag">Nuestra carta</span>
                                 <h2 className="charo-serif" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 300, color: '#3d3328', lineHeight: 1.1 }}>
                                     Cocina de<br /><em>temporada</em>
                                 </h2>
                             </div>
-                            <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 11, color: '#9a8e80', lineHeight: 1.8, textAlign: 'right' }}>
+                            <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 13, color: '#9a8e80', lineHeight: 1.8, textAlign: 'right' }}>
                                 Precios en pesos uruguayos.<br />Carta estacional sujeta a cambios.<br />Consulte alergias con el personal.
                             </p>
                         </div>
-
-                        {/* Tabs */}
                         <div style={{ display: 'flex', gap: 8, marginBottom: 24, overflowX: 'auto', paddingBottom: 4 }}>
                             {Object.keys(MENU).map(tab => (
                                 <button
@@ -406,23 +392,19 @@ export default function Charo() {
                                 </button>
                             ))}
                         </div>
-
-                        {/* Items */}
                         <div style={{ background: '#FAF7F2', border: '1px solid #e8dfd0' }}>
                             {MENU[activeTab].map((item) => (
                                 <div key={item.name} className="menu-item-row" style={{ padding: '18px 24px' }}>
                                     <div style={{ flex: 1, minWidth: 0 }}>
                                         <div className="charo-serif" style={{ fontSize: 18, color: '#3d3328', marginBottom: 4 }}>{item.name}</div>
-                                        <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, color: '#9a8e80', lineHeight: 1.6 }}>{item.desc}</div>
+                                        <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 14, color: '#9a8e80', lineHeight: 1.6 }}>{item.desc}</div>
                                     </div>
                                     <div className="charo-serif" style={{ fontSize: 17, color: '#4a6741', flexShrink: 0, fontWeight: 400 }}>{item.price}</div>
                                 </div>
                             ))}
                         </div>
-
-                        {/* Note */}
                         {activeTab === 'Miércoles especial' && (
-                            <div style={{ marginTop: 12, background: '#EEF3EC', border: '1px solid #c8d8c4', padding: '14px 20px', fontFamily: 'Jost, sans-serif', fontSize: 12, color: '#4a6741', lineHeight: 1.7 }}>
+                            <div style={{ marginTop: 12, background: '#EEF3EC', border: '1px solid #c8d8c4', padding: '14px 20px', fontFamily: 'Jost, sans-serif', fontSize: 14, color: '#4a6741', lineHeight: 1.7 }}>
                                 🍕 Las pizzas napolitanas de masa madre al horno de barro se sirven únicamente los miércoles a partir de las 20:00 h.
                             </div>
                         )}
@@ -432,18 +414,15 @@ export default function Charo() {
                 {/* ── RESERVATION ── */}
                 <section id="reservar" style={{ background: '#FAF7F2', borderBottom: '1px solid #e8dfd0', padding: '72px 24px' }}>
                     <div style={{ maxWidth: 960, margin: '0 auto' }}>
-
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 48, alignItems: 'start' }}>
-
                             <div>
                                 <span className="section-tag">Reservaciones</span>
                                 <h2 className="charo-serif" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 300, color: '#3d3328', lineHeight: 1.1, marginBottom: 16 }}>
                                     Reservá tu<br /><em>lugar</em>
                                 </h2>
-                                <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 13, color: '#7a6e5f', lineHeight: 1.9, marginBottom: 32, maxWidth: 340 }}>
+                                <p style={{ fontFamily: 'Jost, sans-serif', fontSize: 15, color: '#7a6e5f', lineHeight: 1.9, marginBottom: 32, maxWidth: 340 }}>
                                     Contamos con espacios interiores y en el jardín. Para grupos grandes o eventos especiales, contáctanos directamente.
                                 </p>
-
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                                     {[
                                         { icon: '📍', label: 'Dirección', value: 'Rambla República de México 6363, Carrasco, Montevideo' },
@@ -454,18 +433,15 @@ export default function Charo() {
                                         <div key={d.label} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                                             <span style={{ fontSize: 15, marginTop: 1 }}>{d.icon}</span>
                                             <div>
-                                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#9a8e80', marginBottom: 2 }}>{d.label}</div>
-                                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 13, color: '#3d3328', lineHeight: 1.6 }}>{d.value}</div>
+                                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#9a8e80', marginBottom: 2 }}>{d.label}</div>
+                                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 15, color: '#3d3328', lineHeight: 1.6 }}>{d.value}</div>
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             </div>
-
-                            {/* Form */}
                             <div style={{ background: '#FFF8EE', border: '1px solid #e8dfd0', padding: 32 }}>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
                                         {[
                                             { label: 'Nombre', placeholder: 'Tu nombre', type: 'text' },
@@ -477,12 +453,10 @@ export default function Charo() {
                                             </div>
                                         ))}
                                     </div>
-
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                         <label className="form-label">Correo</label>
                                         <input type="email" placeholder="correo@ejemplo.com" className="form-input" />
                                     </div>
-
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                             <label className="form-label">Fecha</label>
@@ -497,7 +471,6 @@ export default function Charo() {
                                             </select>
                                         </div>
                                     </div>
-
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                         <label className="form-label">Ocasión especial</label>
                                         <select className="form-input">
@@ -506,7 +479,6 @@ export default function Charo() {
                                             ))}
                                         </select>
                                     </div>
-
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                         <label className="form-label">¿Preferís jardín o interior?</label>
                                         <select className="form-input">
@@ -515,7 +487,6 @@ export default function Charo() {
                                             ))}
                                         </select>
                                     </div>
-
                                     <button className="charo-btn-primary" style={{ width: '100%', textAlign: 'center', marginTop: 4 }}>
                                         Solicitar reserva
                                     </button>
@@ -526,36 +497,36 @@ export default function Charo() {
                 </section>
 
                 {/* ── FOOTER ── */}
-                <footer style={{ background: '#3d3328', padding: '40px 24px' }}>
+                <footer style={{ background: '#3d3328', padding: '48px 24px' }}>
                     <div style={{ maxWidth: 960, margin: '0 auto' }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 32, marginBottom: 32 }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 32, marginBottom: 36 }}>
                             <div>
-                                <div className="charo-serif" style={{ fontSize: 22, fontWeight: 300, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#FAF7F2', marginBottom: 6 }}>Charo</div>
-                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 10, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#9a8e80', marginBottom: 12 }}>Cocina & Café de Especialidad</div>
-                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, color: '#7a6e5f', lineHeight: 1.8 }}>
+                                <div className="charo-serif" style={{ fontSize: 26, fontWeight: 300, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#FAF7F2', marginBottom: 8 }}>Charo</div>
+                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#c8bfb0', marginBottom: 14 }}>Cocina & Café de Especialidad</div>
+                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 14, color: '#c8bfb0', lineHeight: 1.8 }}>
                                     Rambla República de México 6363<br />Carrasco, Montevideo, Uruguay
                                 </div>
                             </div>
                             <div>
-                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#6a6058', marginBottom: 16 }}>Horarios</div>
+                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#a09880', marginBottom: 16 }}>Horarios</div>
                                 {[['Mar – Dom', '9:00 am apertura'], ['Miér – Sáb', 'Cena hasta 23:30 h'], ['Lunes', 'Cerrado']].map(([d, t]) => (
-                                    <div key={d} style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Jost, sans-serif', fontSize: 12, color: '#7a6e5f', marginBottom: 8 }}>
-                                        <span>{d}</span><span style={{ color: '#5a5048' }}>{t}</span>
+                                    <div key={d} style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Jost, sans-serif', fontSize: 14, color: '#c8bfb0', marginBottom: 10 }}>
+                                        <span>{d}</span><span style={{ color: '#a09880' }}>{t}</span>
                                     </div>
                                 ))}
                             </div>
                             <div>
-                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#6a6058', marginBottom: 16 }}>Contacto</div>
+                                <div style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#a09880', marginBottom: 16 }}>Contacto</div>
                                 {[['Teléfono', '092 863 697'], ['Instagram', '@charo.montevideo'], ['Dirección', 'Carrasco, Montevideo']].map(([l, v]) => (
-                                    <div key={l} style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, color: '#7a6e5f', marginBottom: 8 }}>
-                                        <span style={{ color: '#5a5048' }}>{l}:</span> {v}
+                                    <div key={l} style={{ fontFamily: 'Jost, sans-serif', fontSize: 14, color: '#c8bfb0', marginBottom: 10 }}>
+                                        <span style={{ color: '#a09880' }}>{l}:</span> {v}
                                     </div>
                                 ))}
                             </div>
                         </div>
                         <div style={{ borderTop: '1px solid #4d4338', paddingTop: 20, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-                            <span style={{ fontFamily: 'Jost, sans-serif', fontSize: 11, color: '#5a5048' }}>© 2025 Charo — Montevideo, Uruguay</span>
-                            <span style={{ fontFamily: 'Jost, sans-serif', fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#4a4038' }}>Prototipo de presentación</span>
+                            <span style={{ fontFamily: 'Jost, sans-serif', fontSize: 13, color: '#a09880' }}>© 2025 Charo — Montevideo, Uruguay</span>
+                            <span style={{ fontFamily: 'Jost, sans-serif', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#7a7060' }}>Prototipo de presentación</span>
                         </div>
                     </div>
                 </footer>
