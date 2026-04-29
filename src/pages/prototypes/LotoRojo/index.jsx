@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
+
 const MENU = {
     'Dim Sum & Entradas': [
         { name: 'Xiaolongbao de Cerdo', desc: 'Dumplings al vapor rellenos de cerdo y caldo aromático (4 un.)', price: '$ 8.50' },
@@ -112,10 +113,10 @@ export default function RestauranteLotoRojo() {
                     {/* Logo */}
                     <div className="justify-self-center text-center flex flex-col items-center">
                         <span className="font-heading text-2xl md:text-3xl font-bold tracking-wider text-black">
-                            LOTO <span className="text-red">ROJO</span>
+                            SHANG <span className="text-red">HAI</span>
                         </span>
                         <span className="text-[9px] uppercase tracking-[0.3em] text-black/50 mt-1 font-bold">
-                            紅蓮
+                            Comida nativa china
                         </span>
                     </div>
 
@@ -164,37 +165,47 @@ export default function RestauranteLotoRojo() {
             </header>
 
             {/* ── HERO ── */}
-            <section className="relative pt-24 pb-32 md:pt-40 md:pb-48 px-6 bg-black text-white bg-pattern overflow-hidden">
-                {/* Elementos decorativos abstractos rojos */}
-                <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-                
-                <div className="max-w-4xl mx-auto text-center relative z-10">
-                    <p className="text-xs md:text-sm uppercase tracking-[0.4em] text-red font-bold mb-6 animate-fade-in">
-                        Alta Cocina Asiática
-                    </p>
-                    <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl leading-tight text-white mb-8 animate-fade-in delay-1">
-                        El Auténtico <br/>
-                        <span className="text-red">Sabor</span> de Oriente
-                    </h1>
-                    <p className="text-base md:text-lg text-white/70 leading-relaxed max-w-2xl mx-auto mb-10 font-light animate-fade-in delay-2">
-                        Descubra la verdadera esencia de la gastronomía china. Desde los vibrantes sabores de Sichuan hasta la delicadeza de Cantón, en un ambiente moderno y dinámico.
-                    </p>
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in delay-3">
-                        <a
-                            href="#reservas"
-                            className="w-full sm:w-auto bg-red text-white text-xs font-bold uppercase tracking-[0.15em] px-8 py-4 hover-bg-red-dark transition-colors"
-                        >
-                            Reservar una Mesa
-                        </a>
-                        <a
-                            href="#menú"
-                            className="w-full sm:w-auto bg-transparent border-2 border-white/20 text-white text-xs font-bold uppercase tracking-[0.15em] px-8 py-3.5 hover:border-red hover:text-red transition-colors"
-                        >
-                            Ver Menú
-                        </a>
-                    </div>
-                </div>
-            </section>
+            <section
+  className="relative pt-24 pb-32 md:pt-40 md:pb-48 px-6 text-white overflow-hidden bg-black bg-cover bg-center"
+  style={{ backgroundImage: "url('src/assets/nick-karvounis-Ciqxn7FE4vE-unsplash.jpg')" }}
+>
+    {/* Overlay oscuro */}
+    <div className="absolute inset-0 bg-black/70"></div>
+
+    {/* Elementos decorativos rojos (los tuyos) */}
+    <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+    
+    <div className="max-w-4xl mx-auto text-center relative z-10">
+        <p className="text-xs md:text-sm uppercase tracking-[0.4em] text-red font-bold mb-6 animate-fade-in">
+            Alta Cocina Asiática
+        </p>
+
+        <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl leading-tight text-white mb-8 animate-fade-in delay-1">
+            El Auténtico <br/>
+            <span className="text-red">Sabor</span> de Oriente
+        </h1>
+
+        <p className="text-base md:text-lg text-white/70 leading-relaxed max-w-2xl mx-auto mb-10 font-light animate-fade-in delay-2">
+            Descubra la verdadera esencia de la gastronomía china. Desde los vibrantes sabores de Sichuan hasta la delicadeza de Cantón, en un ambiente moderno y dinámico.
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in delay-3">
+            <a
+                href="#reservas"
+                className="w-full sm:w-auto bg-red text-white text-xs font-bold uppercase tracking-[0.15em] px-8 py-4 hover:bg-red-700 transition-colors"
+            >
+                Reservar una Mesa
+            </a>
+
+            <a
+                href="#menú"
+                className="w-full sm:w-auto bg-transparent border-2 border-white/20 text-white text-xs font-bold uppercase tracking-[0.15em] px-8 py-3.5 hover:border-red hover:text-red transition-colors"
+            >
+                Ver Menú
+            </a>
+        </div>
+    </div>
+</section>
 
             {/* ── NOSOTROS ── */}
             <section id="nosotros" className="py-24 px-6 bg-white relative">
@@ -210,7 +221,7 @@ export default function RestauranteLotoRojo() {
                             <span className="italic">milenios de historia</span>
                         </h2>
                         <p className="text-sm text-black/60 leading-relaxed mb-4">
-                            En Loto Rojo, no adaptamos los sabores; los respetamos. Nuestro Maestro Chef, proveniente de la provincia de Guangdong, trae consigo los secretos de la cocina en wok, donde el "wok hei" (el aliento del wok) infunde cada plato con un carácter inconfundible.
+                            En Shang Hai, no adaptamos los sabores; los respetamos. Nuestro Maestro Chef, proveniente de la provincia de Guangdong, trae consigo los secretos de la cocina en wok, donde el "wok hei" (el aliento del wok) infunde cada plato con un carácter inconfundible.
                         </p>
                         <p className="text-sm text-black/60 leading-relaxed mb-10">
                             Cada dumpling es elaborado a mano diariamente, y nuestro Pato Laqueado sigue el meticuloso proceso imperial de 48 horas para garantizar una piel crujiente y una carne jugosa. Un viaje sensorial al corazón de China sin salir de la ciudad.
@@ -348,7 +359,7 @@ export default function RestauranteLotoRojo() {
                             </div>
                             <h2 className="font-heading text-4xl text-white mb-6">Reservaciones</h2>
                             <p className="text-sm text-white/60 leading-relaxed">
-                                Asegura tu lugar en Loto Rojo. Contamos con salones principales dinámicos y dos salas privadas (hasta 12 personas) para reuniones especiales o de negocios.
+                                Asegura tu lugar en Shang Hai. Contamos con salones principales dinámicos y dos salas privadas (hasta 12 personas) para reuniones especiales o de negocios.
                             </p>
                         </div>
                         
@@ -425,7 +436,7 @@ export default function RestauranteLotoRojo() {
                     
                     <div className="md:col-span-2">
                         <span className="font-heading text-2xl tracking-widest uppercase text-white font-bold block mb-4">
-                            LOTO <span className="text-red">ROJO</span>
+                            SHANG <span className="text-red">HAI</span>
                         </span>
                         <p className="text-xs text-white/50 leading-relaxed max-w-sm mx-auto md:mx-0">
                             Alta cocina asiática que rinde homenaje a las técnicas milenarias de China, fusionando tradición, fuego y un ambiente dinámico.
@@ -458,7 +469,7 @@ export default function RestauranteLotoRojo() {
 
                 <div className="text-center flex flex-col md:flex-row justify-between items-center max-w-6xl mx-auto">
                     <p className="text-[10px] font-bold text-white/30">
-                        &copy; {new Date().getFullYear()} Loto Rojo. Todos los derechos reservados.
+                        &copy; {new Date().getFullYear()} Shang Hai. Todos los derechos reservados.
                     </p>
                     <p className="text-[10px] text-red mt-4 md:mt-0 font-bold uppercase tracking-widest bg-red/10 px-3 py-1 border border-red/20 rounded">
                         Prototipo de Presentación
